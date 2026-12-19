@@ -63,9 +63,13 @@ void rot_word(uint8_t word[WORD_SIZE], size_t n, int direction)
     uint8_t temp[WORD_SIZE];
 
     for (size_t i = 0; i < WORD_SIZE; i++) {
-        if (direction) { // 왼쪽 회전
+        if (direction) {
+            // 왼쪽 회전
+            // rotate left
             temp[i] = word[(i + n) % WORD_SIZE];
-        } else { // 오른쪽 회전
+        } else {
+            // 오른쪽 회전
+            // rotate right
             temp[i] = word[(i + WORD_SIZE - n) % WORD_SIZE];
         }
     }
@@ -93,7 +97,8 @@ void blockificate(const char* text, size_t text_size, uint8_t (*block)[WORD_SIZE
         }
     }
 
-    // 남은 공간 만큼 패딩
+    // 남은 공간만큼 패딩
+    // padding for the remaining space
     uint8_t temp = (uint8_t) (WORD_SIZE * WORD_SIZE - (text_size % (WORD_SIZE * WORD_SIZE)));
 
     if (!temp) {
@@ -112,7 +117,10 @@ void blockificate(const char* text, size_t text_size, uint8_t (*block)[WORD_SIZE
 uint8_t gf_multiply(uint8_t a, uint8_t b)
 {
     uint8_t result = 0;
-    uint16_t temp_a = a; // 8비트 넘는 연산을 위해 16비트 사용
+
+    // 8비트 넘는 연산을 위해 16비트 사용
+    // 16 bits for operations beyond 8 bits
+    uint16_t temp_a = a;
 
     while (b) {
         if (b & 1) {
@@ -121,7 +129,9 @@ uint8_t gf_multiply(uint8_t a, uint8_t b)
 
         temp_a <<= 1;
 
-        if (temp_a & 0x100) { // 9비트 이상으로 올라갔는지 확인
+        // 9비트 이상으로 올라갔는지 확인
+        // check whether it grew to 9 bits or more
+        if (temp_a & 0x100) {
             temp_a ^= 0x11B;
         }
 
@@ -140,17 +150,7 @@ void add_round_key(uint8_t block[WORD_SIZE][WORD_SIZE], uint8_t word[][WORD_SIZE
     }
 }
 
-// void add_round_key(uint8_t block[4][4], uint8_t word[][4], size_t round) {
-//         printf("%zu word:\n", round);
-//         for (size_t col = 0; col < 4; col++) {
-//             for (size_t row = 0; row < 4; row++) {
-//                 printf("0x%02x ", word[round * 4 + col][row]);
-//                 block[row][col] ^= word[round * 4 + col][row];
-//             }
-//             printf("\n");
-//         }
-//     }
-
+// 디버그용
 // for debug
 void print_block(uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b)
 {

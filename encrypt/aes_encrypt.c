@@ -13,18 +13,30 @@ const uint8_t MIX_MATRIX[WORD_SIZE][WORD_SIZE] = {
     { 0x03, 0x01, 0x01, 0x02 }
 };
 
-/*
- * @brief 블록을 S-box를 이용해 Substitution하는 함수
+/*!
+ * \brief 블록을 S-box를 이용해 치환한다
+ *        substitutes the bytes of a block with the S-box
+ *
+ * \param block 치환할 블록
+ *              block to substitute
  */
 static void sub_bytes(uint8_t block[WORD_SIZE][WORD_SIZE]);
 
-/*
- * @brief 블록을 왼쪽으로 Shift하는 함수
+/*!
+ * \brief 블록의 행을 왼쪽으로 이동시킨다
+ *        shifts the rows of a block to the left
+ *
+ * \param block 행을 이동시킬 블록
+ *              block whose rows are shifted
  */
 static void shift_rows(uint8_t block[WORD_SIZE][WORD_SIZE]);
 
-/*
- * @brief 블록의 열을 특정 행렬을 이용해 Mix하는 함수
+/*!
+ * \brief 블록의 열을 특정 행렬을 이용해 섞는다
+ *        mixes the columns of a block with a fixed matrix
+ *
+ * \param block 열을 섞을 블록
+ *              block whose columns are mixed
  */
 static void mix_columns(uint8_t block[WORD_SIZE][WORD_SIZE]);
 

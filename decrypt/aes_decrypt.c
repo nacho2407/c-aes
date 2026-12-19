@@ -39,8 +39,31 @@ const uint8_t INV_SBOX[16][16] = {
       0xE1, 0x69, 0x14, 0x63, 0x55, 0x21, 0x0C, 0x7D }
 };
 
+/*!
+ * \brief 블록을 역 S-box를 이용해 치환한다
+ *        substitutes the bytes of a block with the inverse S-box
+ *
+ * \param block 치환할 블록
+ *              block to substitute
+ */
 static void inv_sub_bytes(uint8_t block[WORD_SIZE][WORD_SIZE]);
+
+/*!
+ * \brief 블록의 행을 오른쪽으로 이동시킨다
+ *        shifts the rows of a block to the right
+ *
+ * \param block 행을 이동시킬 블록
+ *              block whose rows are shifted
+ */
 static void inv_shift_rows(uint8_t block[WORD_SIZE][WORD_SIZE]);
+
+/*!
+ * \brief 블록의 열을 역행렬을 이용해 섞는다
+ *        mixes the columns of a block with the inverse matrix
+ *
+ * \param block 열을 섞을 블록
+ *              block whose columns are mixed
+ */
 static void inv_mix_columns(uint8_t block[WORD_SIZE][WORD_SIZE]);
 
 void decrypt(uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b, uint8_t (*word)[WORD_SIZE],
@@ -48,9 +71,11 @@ void decrypt(uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b, uint8_t (*word)
 {
     for (size_t b = 0; b < n_b; b++) {
         // 마지막 라운드 키 적용
+        // apply the last round key
         add_round_key(block[b], word, n_r);
 
         // (n_r - 1) ~ 1 라운드
+        // rounds (n_r - 1) to 1
         for (int r = n_r - 1; r >= 1; r--) {
             inv_shift_rows(block[b]);
             inv_sub_bytes(block[b]);
@@ -58,7 +83,8 @@ void decrypt(uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b, uint8_t (*word)
             inv_mix_columns(block[b]);
         }
 
-        // 첫 라운드 (InvMixColumns 생략)
+        // 첫 라운드(InvMixColumns 생략)
+        // first round(InvMixColumns omitted)
         inv_shift_rows(block[b]);
         inv_sub_bytes(block[b]);
         add_round_key(block[b], word, 0);
