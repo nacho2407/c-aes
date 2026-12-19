@@ -8,13 +8,20 @@
 #define MAX_PLAIN_TEXT 20
 #define MAX_PLAIN_KEY 256
 
-/*
- * @brief 테스트 함수
+/*!
+ * \brief 입력받은 평문과 키로 암호화와 복호화를 테스트한다
+ *        tests encryption and decryption with the input plaintext and key
  */
 void test(void);
 
-/*
- * @brief 한 줄을 읽어 줄바꿈을 지우고, 버퍼를 넘는 나머지 입력은 버리는 함수
+/*!
+ * \brief 한 줄을 읽어 줄바꿈을 지우고, 버퍼를 넘는 나머지 입력은 버린다
+ *        reads a line, removes the newline, and discards input beyond the buffer
+ *
+ * \param buf 입력을 저장할 버퍼
+ *            buffer to store the input
+ * \param size 버퍼의 바이트 수
+ *             number of bytes in the buffer
  */
 static void read_line(char* buf, int size);
 

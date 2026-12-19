@@ -37,9 +37,11 @@ void key_convert(const char* str_key, uint8_t* key, Mode mode)
 void key_expansion(const uint8_t* key, uint8_t word[][WORD_SIZE], Mode mode)
 {
     // 총 필요한 라운드 워드 수
+    // total number of round words needed
     size_t n_w = (get_n_r(mode) + 1) * 4;
 
     // 입력 키의 워드 수
+    // number of words in the input key
     size_t n_k = mode / WORD_SIZE;
 
     for (size_t i = 0; i < n_k; i++) {
@@ -51,6 +53,7 @@ void key_expansion(const uint8_t* key, uint8_t word[][WORD_SIZE], Mode mode)
     for (size_t i = n_k; i < n_w; i++) {
         if (i % n_k == 0) {
             // 매 라운드의 첫 워드
+            // first word of each round
             uint8_t temp[WORD_SIZE];
 
             memcpy(temp, word[i - 1], sizeof(uint8_t) * WORD_SIZE);
@@ -64,6 +67,7 @@ void key_expansion(const uint8_t* key, uint8_t word[][WORD_SIZE], Mode mode)
             }
         } else if (mode == AES_256 && i % n_k == 4) {
             // 키의 워드 수가 6을 초과할 경우 i % n_k == 4일 때 특수 처리 필요(비선형성을 위해)
+            // for non-linearity, keys over 6 words need special handling when i % n_k == 4
             uint8_t temp[WORD_SIZE];
 
             memcpy(temp, word[i - 1], sizeof(uint8_t) * WORD_SIZE);
