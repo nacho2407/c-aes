@@ -34,7 +34,7 @@ char* encrypt(const char* plain_text, size_t text_size, const char* key, Mode mo
         printf("Initial Block > \n");
         print_block(block, n_b);
 
-        uint8_t c_key[WORD_SIZE * WORD_SIZE];
+        uint8_t c_key[AES_256];
 
         key_convert(key, c_key, mode);
 
