@@ -29,6 +29,8 @@ size_t get_n_r(Mode mode)
                 case AES_256:
                         return 14;
         }
+
+        return 0;
 }
 
 void rot_word(uint8_t word[WORD_SIZE], size_t n, int direction)
