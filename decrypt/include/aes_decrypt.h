@@ -1,5 +1,5 @@
-#ifndef AES_DECRYPTION_H
-#define AES_DECRYPTION_H
+#ifndef AES_DECRYPT_H
+#define AES_DECRYPT_H
 
 #include <stdlib.h>
 
