@@ -1,5 +1,5 @@
-#include "aes_encryption.h"
-#include "aes_decryption.h"
+#include "aes_encrypt.h"
+#include "aes_decrypt.h"
 
 const uint8_t MIX_MATRIX[WORD_SIZE][WORD_SIZE] = {
         { 0x02, 0x03, 0x01, 0x01 },

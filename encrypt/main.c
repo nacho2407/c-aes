@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "aes_encryption.h"
+#include "aes_encrypt.h"
 
 #define MAX_PLAIN_TEXT 20
 #define MAX_PLAIN_KEY 256
