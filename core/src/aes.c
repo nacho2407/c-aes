@@ -60,7 +60,7 @@ void blockificate(const char* text, size_t text_size, uint8_t (*block)[WORD_SIZE
         for(size_t i = 0; i < n_b - 1; i++) {
                 for(size_t j = 0; j < WORD_SIZE; j++) {
                         for(size_t k = 0; k < WORD_SIZE; k++)
-                                block[i][j][k] = (uint8_t) text[i * (WORD_SIZE * WORD_SIZE) + j * WORD_SIZE + k];
+                                block[i][k][j] = (uint8_t) text[i * (WORD_SIZE * WORD_SIZE) + j * WORD_SIZE + k];
                 }
         }
 
@@ -74,7 +74,7 @@ void blockificate(const char* text, size_t text_size, uint8_t (*block)[WORD_SIZE
                 for(size_t j = 0; j < WORD_SIZE; j++) {
                         size_t ind = (n_b - 1) * (WORD_SIZE * WORD_SIZE) + i * WORD_SIZE + j;
 
-                        block[n_b - 1][i][j] = ind < text_size ? (uint8_t) text[ind] : temp;
+                        block[n_b - 1][j][i] = ind < text_size ? (uint8_t) text[ind] : temp;
                 }
         }
 }
@@ -103,7 +103,7 @@ void add_round_key(uint8_t block[WORD_SIZE][WORD_SIZE], uint8_t word[][WORD_SIZE
 {
         for(size_t i = 0; i < WORD_SIZE; i++) {
                 for(size_t j = 0; j < WORD_SIZE; j++)
-                        block[i][j] ^= word[round * WORD_SIZE + i][j];
+                        block[j][i] ^= word[round * WORD_SIZE + i][j];
         }
 }
 

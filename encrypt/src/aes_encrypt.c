@@ -72,7 +72,7 @@ char* encrypt(const char* plain_text, size_t text_size, const char* key, Mode mo
                 for(size_t j = 0; j < WORD_SIZE; j++) {
                         for(size_t k = 0; k < WORD_SIZE; k++)
                                 encrypted_text[i * (WORD_SIZE * WORD_SIZE) + j * WORD_SIZE + k]
-                                        = (char) block[i][j][k];
+                                        = (char) block[i][k][j];
                 }
         }
 
