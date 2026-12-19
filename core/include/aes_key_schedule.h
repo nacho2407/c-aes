@@ -1,6 +1,8 @@
 #ifndef AES_KEY_H
 #define AES_KEY_H
 
+#include <stdint.h>
+
 #include "aes.h"
 
 extern const uint8_t R_CON[14][4];

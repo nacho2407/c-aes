@@ -1,7 +1,8 @@
 #ifndef AES_ENCRYPT_H
 #define AES_ENCRYPT_H
 
-#include <stdlib.h>
+#include <stddef.h>
+#include <stdint.h>
 
 #include "aes.h"
 #include "aes_key_schedule.h"
