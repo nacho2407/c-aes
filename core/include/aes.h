@@ -3,7 +3,6 @@
 
 #include <stddef.h>
 #include <stdint.h>
-#include <string.h>
 
 #define WORD_SIZE 4
 
@@ -18,9 +17,9 @@
  */
 typedef enum
 {
-        AES_128 = 16,
-        AES_192 = 24,
-        AES_256 = 32
+    AES_128 = 16,
+    AES_192 = 24,
+    AES_256 = 32
 } Mode;
 
 /*
@@ -46,12 +45,13 @@ void sub_word(uint8_t word[WORD_SIZE]);
 /*
  * @brief 텍스트를 크기에 맞는 블록 배열로 변환하는 함수
  */
-void blockificate(const char* text, size_t text_size, uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b);
+void blockificate(const char* text, size_t text_size, uint8_t (*block)[WORD_SIZE][WORD_SIZE],
+                  size_t n_b);
 
 /*
  * @brief GF(2^8) 유한체 상에서 곱셈을 수행하는 함수
  */
-uint8_t gf_multiply(uint8_t x, uint8_t y);
+uint8_t gf_multiply(uint8_t a, uint8_t b);
 
 /*
  * @brief 블록에 라운드 키들을 Add하는 함수
@@ -59,7 +59,5 @@ uint8_t gf_multiply(uint8_t x, uint8_t y);
 void add_round_key(uint8_t block[WORD_SIZE][WORD_SIZE], uint8_t word[][WORD_SIZE], size_t round);
 
 // for debug
-#include <stdio.h>
-
 void print_block(uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b);
 #endif
