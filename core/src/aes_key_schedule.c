@@ -54,7 +54,7 @@ void key_expansion(const uint8_t* key, uint8_t word[][WORD_SIZE], Mode mode)
                         sub_word(temp);
 
                         for(size_t j = 0; j < WORD_SIZE; j++)
-                                word[i][j] = word[i - WORD_SIZE][j] ^ temp[j] ^ R_CON[i / n_k - 1][j];
+                                word[i][j] = word[i - n_k][j] ^ temp[j] ^ R_CON[i / n_k - 1][j];
                 } else if(mode == AES_256 && i % n_k == 4) {
                         // 키의 워드 수가 6을 초과할 경우 i % n_k == 4일 때 특수 처리 필요(비선형성을 위해)
                         uint8_t temp[WORD_SIZE];
@@ -64,10 +64,10 @@ void key_expansion(const uint8_t* key, uint8_t word[][WORD_SIZE], Mode mode)
                         sub_word(temp);
 
                         for(size_t j = 0; j < WORD_SIZE; j++)
-                                word[i][j] = word[i - WORD_SIZE][j] ^ temp[j];
+                                word[i][j] = word[i - n_k][j] ^ temp[j];
                 }else {
                         for(size_t j = 0; j < WORD_SIZE; j++)
-                                word[i][j] = word[i - WORD_SIZE][j] ^ word[i - 1][j];
+                                word[i][j] = word[i - n_k][j] ^ word[i - 1][j];
                 }
         }
 }
