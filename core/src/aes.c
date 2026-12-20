@@ -128,7 +128,7 @@ uint8_t gf_multiply(uint8_t a, uint8_t b)
         // 9비트 이상으로 올라갔는지 확인
         // check whether it grew to 9 bits or more
         if (temp_a & 0x100) {
-            temp_a ^= 0x11B;
+            temp_a ^= MOD_POLY;
         }
 
         b >>= 1;
