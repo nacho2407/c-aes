@@ -1,9 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
 
-#include "aes_decrypt.h"
 #include "aes_encrypt.h"
 
 const uint8_t MIX_MATRIX[WORD_SIZE][WORD_SIZE] = {
@@ -49,9 +47,6 @@ char* encrypt(const char* plain_text, size_t text_size, const char* key, Mode mo
 
     blockificate(plain_text, text_size, block, n_b);
 
-    printf("Initial Block > \n");
-    print_block(block, n_b);
-
     uint8_t c_key[AES_256];
 
     key_convert(key, c_key, mode);
@@ -95,12 +90,6 @@ char* encrypt(const char* plain_text, size_t text_size, const char* key, Mode mo
     }
 
     encrypted_text[n_b * WORD_SIZE * WORD_SIZE] = '\0';
-
-    printf("Encrypted Block > ");
-
-    print_block(block, n_b);
-
-    decrypt(block, n_b, word, n_r, text_size);
 
     free(word);
 

@@ -1,6 +1,5 @@
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
 
 #include "aes.h"
 
@@ -143,24 +142,5 @@ void add_round_key(uint8_t block[WORD_SIZE][WORD_SIZE], uint8_t word[][WORD_SIZE
         for (size_t j = 0; j < WORD_SIZE; j++) {
             block[j][i] ^= word[round * WORD_SIZE + i][j];
         }
-    }
-}
-
-// 디버그용
-// for debug
-void print_block(uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b)
-{
-    for (size_t i = 0; i < n_b; i++) {
-        printf("Block %zu\n\n", i);
-
-        for (size_t j = 0; j < WORD_SIZE; j++) {
-            for (size_t k = 0; k < WORD_SIZE; k++) {
-                printf("0x%02x ", block[i][j][k]);
-            }
-
-            printf("\n");
-        }
-
-        printf("\n");
     }
 }

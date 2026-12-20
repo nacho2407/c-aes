@@ -9,4 +9,5 @@ set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 
 add_subdirectory(core)
+add_subdirectory(decrypt)
 add_subdirectory(encrypt)
