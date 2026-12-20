@@ -101,10 +101,6 @@ void blockificate(const char* text, size_t text_size, uint8_t (*block)[WORD_SIZE
     // padding for the remaining space
     uint8_t temp = (uint8_t) (WORD_SIZE * WORD_SIZE - (text_size % (WORD_SIZE * WORD_SIZE)));
 
-    if (!temp) {
-        temp = 0x16;
-    }
-
     for (size_t i = 0; i < WORD_SIZE; i++) {
         for (size_t j = 0; j < WORD_SIZE; j++) {
             size_t ind = (n_b - 1) * (WORD_SIZE * WORD_SIZE) + i * WORD_SIZE + j;
