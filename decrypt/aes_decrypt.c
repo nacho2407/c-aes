@@ -1,6 +1,7 @@
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
+#include <stdlib.h>
 
 #include "aes_decrypt.h"
 
@@ -66,9 +67,45 @@ static void inv_shift_rows(uint8_t block[WORD_SIZE][WORD_SIZE]);
  */
 static void inv_mix_columns(uint8_t block[WORD_SIZE][WORD_SIZE]);
 
-void decrypt(uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b, uint8_t (*word)[WORD_SIZE],
-             size_t n_r, size_t text_size)
+/*!
+ * \brief 패딩이 올바른지 확인하고 그 자리에서 문자열을 끝낸다
+ *        checks the padding and ends the string where it starts
+ *
+ * \param text 패딩이 붙은 평문. 크기는 text_size + 1바이트 이상
+ *             plaintext with padding. at least text_size + 1 bytes
+ * \param text_size 패딩을 더한 평문의 바이트 수
+ *                  number of bytes in the plaintext including the padding
+ * \return 패딩이 올바른지 여부
+ *         whether the padding is valid
+ */
+static bool remove_padding(char* text, size_t text_size);
+
+char* decrypt(const char* encrypted_text, size_t text_size, const char* key, Mode mode)
 {
+    if (text_size == 0 || text_size % (WORD_SIZE * WORD_SIZE) != 0) {
+        return NULL;
+    }
+
+    size_t n_b = text_size / (WORD_SIZE * WORD_SIZE);
+
+    uint8_t (*block)[WORD_SIZE][WORD_SIZE] =
+        (uint8_t (*)[WORD_SIZE][WORD_SIZE]) malloc(sizeof(uint8_t[WORD_SIZE][WORD_SIZE]) * n_b);
+
+    // 크기가 블록 크기의 배수이므로 패딩 없이 변환
+    // no padding is added since the size is a multiple of the block size
+    blockificate(encrypted_text, text_size, block, n_b);
+
+    uint8_t c_key[AES_256];
+
+    key_convert(key, c_key, mode);
+
+    size_t n_r = get_n_r(mode);
+
+    uint8_t (*word)[WORD_SIZE] =
+        (uint8_t (*)[WORD_SIZE]) malloc(sizeof(uint8_t[WORD_SIZE]) * ((n_r + 1) * WORD_SIZE));
+
+    key_expansion(c_key, word, mode);
+
     for (size_t b = 0; b < n_b; b++) {
         // 마지막 라운드 키 적용
         // apply the last round key
@@ -90,8 +127,28 @@ void decrypt(uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b, uint8_t (*word)
         add_round_key(block[b], word, 0);
     }
 
-    printf("Decrypted Block > ");
-    print_block(block, n_b);
+    char* decrypted_text = (char*) malloc(sizeof(char) * (text_size + 1));
+
+    for (size_t i = 0; i < n_b; i++) {
+        for (size_t j = 0; j < WORD_SIZE; j++) {
+            for (size_t k = 0; k < WORD_SIZE; k++) {
+                decrypted_text[i * (WORD_SIZE * WORD_SIZE) + j * WORD_SIZE + k] =
+                    (char) block[i][k][j];
+            }
+        }
+    }
+
+    free(word);
+
+    free(block);
+
+    if (!remove_padding(decrypted_text, text_size)) {
+        free(decrypted_text);
+
+        return NULL;
+    }
+
+    return decrypted_text;
 }
 
 static void inv_sub_bytes(uint8_t block[WORD_SIZE][WORD_SIZE])
@@ -133,4 +190,23 @@ static void inv_mix_columns(uint8_t block[WORD_SIZE][WORD_SIZE])
                           ^ gf_multiply(INV_MIX_MATRIX[i][3], temp[3]);
         }
     }
+}
+
+static bool remove_padding(char* text, size_t text_size)
+{
+    size_t padding = (unsigned char) text[text_size - 1];
+
+    if (padding == 0 || padding > WORD_SIZE * WORD_SIZE) {
+        return false;
+    }
+
+    for (size_t i = text_size - padding; i < text_size; i++) {
+        if ((unsigned char) text[i] != padding) {
+            return false;
+        }
+    }
+
+    text[text_size - padding] = '\0';
+
+    return true;
 }

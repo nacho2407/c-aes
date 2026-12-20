@@ -110,8 +110,4 @@ uint8_t gf_multiply(uint8_t a, uint8_t b);
  *              round number
  */
 void add_round_key(uint8_t block[WORD_SIZE][WORD_SIZE], uint8_t word[][WORD_SIZE], size_t round);
-
-// 디버그용
-// for debug
-void print_block(uint8_t (*block)[WORD_SIZE][WORD_SIZE], size_t n_b);
 #endif

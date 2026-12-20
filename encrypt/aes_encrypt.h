@@ -28,8 +28,8 @@ extern const uint8_t MIX_MATRIX[WORD_SIZE][WORD_SIZE];
  *            key string
  * \param mode AES 키 크기
  *             AES key size
- * \return malloc으로 할당한 암호문. 호출한 쪽에서 해제 필요
- *         ciphertext allocated with malloc. the caller must free it
+ * \return malloc으로 할당한 암호문(16바이트 단위로 패딩). 호출한 쪽에서 해제 필요
+ *         ciphertext allocated with malloc(padded to 16-byte blocks). the caller must free it
  */
 char* encrypt(const char* plain_text, size_t text_size, const char* key, Mode mode);
 #endif
